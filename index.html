@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FC Barcelona</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+            tailwind.config = {
+                darkMode: 'class'
+            }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-barca {
+            background: linear-gradient(135deg, #004d98 0%, #a50044 100%);
+        }
+        .carousel-item {
+            display: none;
+        }
+        .carousel-item.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+
+</head>
+<body class="bg-white dark:bg-gray-900 transition-colors duration-300">
+    
+    <header class="gradient-barca text-white shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <a href="https://www.fcbarcelona.com" target="_blank" class="flex items-center space-x-3">
+                        <img src="Imagenes/Logo.png" alt="FC Barcelona" class="h-12 w-auto">
+                        <span class="text-2xl font-bold hidden md:block text-yellow-300">FC Barcelona</span>
+                    </a>
+                </div>
+
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="hover:text-yellow-300 transition" data-translate="inicio">Inicio</a>
+                    <a href="#partidos" class="hover:text-yellow-300 transition" data-translate="partidos">Partidos</a>
+                    <a href="#historia" class="hover:text-yellow-300 transition" data-translate="historia">Historia</a>
+                    <a href="#estadio" class="hover:text-yellow-300 transition" data-translate="estadio">Estadio</a>
+                    <a href="#contacto" class="hover:text-yellow-300 transition" data-translate="contacto">Contacto</a>
+                    <a href="formulario.html" class="hover:text-yellow-300 transition" data-translate="hazteSocio">Hazte Socio</a>
+                </div>
+
+                <div class="flex items-center space-x-2">
+                    <div class="hidden md:flex space-x-2 px-2 border-r border-white border-opacity-30">
+                        <button onclick="cambiarIdioma('es')" class="px-2 py-1 rounded text-sm font-semibold text-white hover:bg-blue-700 transition bg-blue-600" id="btnEs" title="Español">ES</button>
+                        <button onclick="cambiarIdioma('en')" class="px-2 py-1 rounded text-sm font-semibold text-white hover:bg-blue-700 transition bg-blue-600" id="btnEn" title="English">EN</button>
+                        <button onclick="cambiarIdioma('fr')" class="px-2 py-1 rounded text-sm font-semibold text-white hover:bg-blue-700 transition bg-blue-600" id="btnFr" title="Français">FR</button>
+                    </div>
+                    <button id="darkModeToggle" class="p-2 rounded-lg hover:bg-blue-700 transition" aria-label="Cambiar modo oscuro" title="Modo oscuro">
+                        <i class="fas fa-moon text-xl" aria-hidden="true"></i>
+                        <span class="sr-only">Cambiar modo oscuro</span>
+                    </button>
+                    <button id="loginToggle" class="p-2 rounded-lg hover:bg-blue-700 transition" aria-label="Iniciar sesión" title="Iniciar sesión">
+                        <i class="fas fa-user text-xl" aria-hidden="true"></i>
+                        <span class="sr-only">Iniciar sesión</span>
+                    </button>
+                    <button id="menuToggle" class="md:hidden p-2 rounded-lg hover:bg-blue-700 transition" aria-label="Abrir menú" title="Menú">
+                        <i class="fas fa-bars text-xl" aria-hidden="true"></i>
+                        <span class="sr-only">Abrir menú</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 space-y-3">
+                <a href="#inicio" class="block hover:text-yellow-300 transition py-2" data-translate="inicio">Inicio</a>
+                <a href="#calendario" class="block hover:text-yellow-300 transition py-2" data-translate="calendario">Calendario</a>
+                <a href="#partidos" class="block hover:text-yellow-300 transition py-2" data-translate="partidos">Partidos</a>
+                <a href="#historia" class="block hover:text-yellow-300 transition py-2" data-translate="historia">Historia</a>
+                <a href="#estadio" class="block hover:text-yellow-300 transition py-2" data-translate="estadio">Estadio</a>
+                <a href="#contacto" class="block hover:text-yellow-300 transition py-2" data-translate="contacto">Contacto</a>
+                <div class="flex space-x-2 pt-2 border-t border-white border-opacity-30">
+                    <button onclick="cambiarIdioma('es')" class="px-3 py-1 rounded text-sm font-semibold text-white hover:bg-blue-700 transition flex-1 bg-blue-600">ES</button>
+                    <button onclick="cambiarIdioma('en')" class="px-3 py-1 rounded text-sm font-semibold text-white hover:bg-blue-700 transition flex-1 bg-blue-600">EN</button>
+                    <button onclick="cambiarIdioma('fr')" class="px-3 py-1 rounded text-sm font-semibold text-white hover:bg-blue-700 transition flex-1 bg-blue-600">FR</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex justify-center items-center">
+        <div class="bg-white dark:bg-gray-800 p-8 rounded-lg w-full max-w-md shadow-lg relative">
+            <button id="closeModal" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200" data-translate-aria="cerrarDialogo">
+                <i class="fas fa-times text-2xl" aria-hidden="true"></i>
+            </button>
+            <h2 class="text-3xl font-semibold text-center text-gray-900 dark:text-white mb-6" data-translate="iniciarSesion">Iniciar Sesión</h2>
+
+            <div id="error-message" class="hidden text-center text-sm font-semibold text-red-700 dark:text-red-400 mb-4 bg-red-100 dark:bg-red-900 p-3 rounded">
+                <p id="error-text">El campo Correo electrónico es obligatorio.</p>
+            </div>
+
+            <form id="loginForm" action="#" method="POST" class="space-y-6">
+                <div>
+                    <label for="loginEmail" class="block text-sm font-semibold text-gray-700 dark:text-gray-200" data-translate="correoElectronico">Correo electrónico</label>
+                    <input type="email" id="loginEmail" name="loginEmail" required class="w-full px-4 py-2 border rounded-lg mt-1 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition duration-300" placeholder="tu@correo.com" data-translate="correoElectronico">
+                </div>
+                
+                <div>
+                    <label for="loginPassword" class="block text-sm font-semibold text-gray-700 dark:text-gray-200" data-translate="contrasena">Contraseña</label>
+                    <input type="password" id="loginPassword" name="loginPassword" required class="w-full px-4 py-2 border rounded-lg mt-1 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition duration-300" placeholder="********" data-translate="contrasena">
+                </div>
+
+                <div class="flex items-center">
+                    <input type="checkbox" id="rememberMe" name="rememberMe" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                    <label for="rememberMe" class="ml-2 text-sm text-gray-700 dark:text-gray-200" data-translate="recordarme">Recordarme</label>
+                </div>
+
+                <div class="text-sm text-right">
+                    <a href="formulario.html" class="text-blue-700 dark:text-blue-300 font-semibold hover:underline transition" data-translate="olvide_contrasena">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <button type="submit" class="w-full py-2 bg-blue-600 text-white rounded-lg mt-4 hover:bg-blue-700 transition duration-300" data-translate="iniciarSesion">
+                    Iniciar sesión
+                </button>
+
+                <div class="flex items-center justify-center space-x-2 my-4">
+                    <hr class="w-full border-gray-400 dark:border-gray-500">
+                    <span class="text-sm text-gray-700 dark:text-gray-300 font-medium">o</span>
+                    <hr class="w-full border-gray-400 dark:border-gray-500">
+                </div>
+
+                <button type="button" class="w-full py-2 bg-red-500 text-white rounded-lg mt-4 hover:bg-red-600 transition duration-300" aria-label="Continuar con tu cuenta de Google" data-translate="continuar_google">
+                    <i class="fab fa-google mr-2" aria-hidden="true"></i><span data-translate="continuar_google">Continuar con Google</span>
+                </button>
+
+                <div class="text-center mt-6 text-sm">
+                    <span class="text-gray-700 dark:text-gray-300" data-translate="no_tienes_cuenta">¿No tienes cuenta? </span>
+                    <a href="formulario.html" class="text-blue-700 dark:text-blue-300 font-semibold hover:underline transition" data-translate="registrate_aqui">Regístrate aquí</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <section id="inicio" class="relative h-96 md:h-[600px] overflow-hidden">
+        <div id="carousel" class="relative h-full">
+            <div class="carousel-item active absolute w-full h-full">
+                <img src="Imagenes/estadio1.jpg" alt="Camp Nou" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+                    <div class="text-center text-white fade-in">
+                        <h2 class="text-4xl md:text-6xl font-bold mb-4" data-translate="masQueUnClub">Més que un club</h2>
+                        <p class="text-xl md:text-2xl" data-translate="historiaContiua">FC Barcelona - La historia continúa</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item absolute w-full h-full">
+                <img src="Imagenes/messi1.jpg" alt="Fútbol" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <h2 class="text-4xl md:text-6xl font-bold mb-4" data-translate="pasionBlaugrana">Pasión Blaugrana</h2>
+                        <p class="text-xl md:text-2xl" data-translate="leyendasEnTodosTiempos">Leyendas en todos los tiempos</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item absolute w-full h-full">
+                <img src="Imagenes/lema.jpg" 
+                     alt="Trofeos" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <h2 class="text-4xl md:text-6xl font-bold mb-4" data-translate="tradicionYGloria">Tradición y Gloria</h2>
+                        <p class="text-xl md:text-2xl" data-translate="masDeAnyos">Más de 120 años de historia</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item absolute w-full h-full">
+                <img src="Imagenes/equipo1.jpg" alt="Equipo" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+                    <div class="text-center text-white fade-in">
+                        <h2 class="text-4xl md:text-6xl font-bold mb-4" data-translate="ganadores">Ganadores</h2>
+                        <p class="text-xl md:text-2xl" data-translate="mejorFilosofia">Con la mejor filosofia de juego</p>
+                    </div>
+            </div>
+        </div>
+        
+        <button id="prevSlide" class="absolute left-4 top-1/2 -translate-y-1/2 bg-black bg-opacity-50 text-white p-3 rounded-full hover:bg-opacity-75 transition" aria-label="Diapositiva anterior">
+            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button id="nextSlide" class="absolute right-4 top-1/2 -translate-y-1/2 bg-black bg-opacity-50 text-white p-3 rounded-full hover:bg-opacity-75 transition" aria-label="Siguiente diapositiva">
+            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        </button>
+    </section>
+
+    <main class="container mx-auto px-4 py-4">
+        <h1 class="sr-only">FC Barcelona - Más que un club</h1>
+
+    <section id="partidos" class="mb-4 bg-gradient-to-r from-blue-50 to-red-50 dark:from-gray-800 dark:to-gray-900 rounded-2xl p-8 md:p-12 shadow-lg">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-extrabold mb-8 text-black dark:text-white" data-translate="proximosPartidos">Próximos Partidos</h2>
+            
+            <!-- Countdown Timer -->
+            <div class="flex justify-center gap-4 md:gap-6 mb-12 flex-wrap">
+                <div class="bg-white dark:bg-gray-700 rounded-lg p-4 md:p-6 shadow-md min-w-20">
+                    <div class="text-3xl md:text-4xl font-bold text-blue-900 dark:text-yellow-400" id="countdown-dias">00</div>
+                    <div class="text-xs md:text-sm text-black dark:text-gray-300 font-semibold uppercase mt-2" data-translate="dias">Días</div>
+                </div>
+                <div class="bg-white dark:bg-gray-700 rounded-lg p-4 md:p-6 shadow-md min-w-20">
+                    <div class="text-3xl md:text-4xl font-bold text-blue-900 dark:text-yellow-400" id="countdown-horas">00</div>
+                    <div class="text-xs md:text-sm text-black dark:text-gray-300 font-semibold uppercase mt-2" data-translate="horas">Horas</div>
+                </div>
+                <div class="bg-white dark:bg-gray-700 rounded-lg p-4 md:p-6 shadow-md min-w-20">
+                    <div class="text-3xl md:text-4xl font-bold text-blue-900 dark:text-yellow-400" id="countdown-minutos">00</div>
+                    <div class="text-xs md:text-sm text-black dark:text-gray-300 font-semibold uppercase mt-2" data-translate="minutos">Minutos</div>
+                </div>
+                <div class="bg-white dark:bg-gray-700 rounded-lg p-4 md:p-6 shadow-md min-w-20">
+                    <div class="text-3xl md:text-4xl font-bold text-blue-900 dark:text-yellow-400" id="countdown-segundos">00</div>
+                    <div class="text-xs md:text-sm text-black dark:text-gray-300 font-semibold uppercase mt-2" data-translate="segundos">Segundos</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjetas de Partidos -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Partido 1 -->
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition overflow-hidden border-t-4 border-blue-600">
+                <div class="bg-gradient-barca text-white p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="text-center">
+                            <div class="text-sm font-semibold text-gray-800 dark:text-yellow-400 mb-1">Racing</div>
+                            <img src="Imagenes/RacingLogo.png" alt="Racing" class="h-14 w-14 mx-auto object-contain">
+                        </div>
+                        <div class="text-center flex-1 mx-4">
+                            <div class="text-sm font-semibold text-gray-700 dark:text-yellow-400 mb-1">vs</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-sm font-semibold text-gray-800 dark:text-yellow-400 mb-1">Barcelona</div>
+                            <img src="Imagenes/Logo.png" alt="Barcelona" class="h-16 w-16 mx-auto object-contain">
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="mb-4">
+                        <div class="text-sm font-semibold text-blue-600 dark:text-yellow-400 mb-1">Copa Del Rey</div>
+                        <div class="text-gray-700 dark:text-gray-300 text-sm font-medium">Matchday 6</div>
+                    </div>
+                    <div class="border-t border-gray-200 dark:border-gray-700 pt-4">
+                        <div class="text-sm text-gray-800 dark:text-gray-300 mb-2">
+                            <i class="fas fa-calendar text-blue-600 dark:text-yellow-400 mr-2"></i>
+                            15 Enero, 2026 • 21:00 CET
+                        </div>
+                        <div class="text-sm text-gray-800 dark:text-gray-300 mb-3">
+                            <i class="fas fa-map-marker-alt text-blue-600 dark:text-yellow-400 mr-2"></i>
+                            El Sardinero, Santander
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Partido 2 -->
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition overflow-hidden border-t-4 border-blue-600">
+                <div class="bg-gradient-barca text-white p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="text-center">
+                            <div class="text-sm font-semibold text-gray-800 dark:text-yellow-400 mb-1">Real Sociedad</div>
+                            <img src="Imagenes/realSociedadlogo.png" alt="Real Sociedad" class="h-14 w-14 mx-auto object-contain">
+                        </div>
+                        <div class="text-center flex-1 mx-4">
+                            <div class="text-sm font-semibold text-gray-700 dark:text-yellow-400 mb-1">vs</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-sm font-semibold text-gray-800 dark:text-yellow-400 mb-1">Barcelona</div>
+                            <img src="Imagenes/Logo.png" alt="Barcelona" class="h-16 w-16 mx-auto object-contain">
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="mb-4">
+                        <div class="text-sm font-semibold text-blue-600 dark:text-yellow-400 mb-1">La Liga</div>
+                        <div class="text-gray-700 dark:text-gray-300 text-sm font-medium">Matchday 20</div>
+                    </div>
+                    <div class="border-t border-gray-200 dark:border-gray-700 pt-4">
+                        <div class="text-sm text-gray-800 dark:text-gray-300 mb-2">
+                            <i class="fas fa-calendar text-blue-600 dark:text-yellow-400 mr-2"></i>
+                            18 Enero, 2026 • 21:00 CET
+                        </div>
+                        <div class="text-sm text-gray-800 dark:text-gray-300 mb-3">
+                            <i class="fas fa-map-marker-alt text-blue-600 dark:text-yellow-400 mr-2"></i>
+                            Estadio Municipal de Anoeta, San Sebastián
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Partido 3 -->
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition overflow-hidden border-t-4 border-blue-600">
+                <div class="bg-gradient-barca text-white p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="text-center">
+                            <div class="text-sm font-semibold text-gray-800 dark:text-yellow-400 mb-1">Slavia Praga</div>
+                            <img src="Imagenes/slavialogo.png" alt="Slavia Praga" class="h-14 w-14 mx-auto object-contain">
+                        </div>
+                        <div class="text-center flex-1 mx-4">
+                            <div class="text-sm font-semibold text-gray-700 dark:text-yellow-400 mb-1">vs</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-sm font-semibold text-gray-800 dark:text-yellow-400 mb-1">Barcelona</div>
+                            <img src="Imagenes/Logo.png" alt="Barcelona" class="h-16 w-16 mx-auto object-contain">
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="mb-4">
+                        <div class="text-sm font-semibold text-blue-600 dark:text-yellow-400 mb-1">UEFA Champions League</div>
+                        <div class="text-gray-700 dark:text-gray-300 text-sm">Matchday 7</div>
+                    </div>
+                    <div class="border-t border-gray-200 dark:border-gray-700 pt-4">
+                        <div class="text-sm text-gray-800 dark:text-gray-300 mb-2">
+                            <i class="fas fa-calendar text-blue-600 dark:text-yellow-400 mr-2"></i>
+                            21 Enero, 2026 • 21:00 CET
+                        </div>
+                        <div class="text-sm text-gray-800 dark:text-gray-300 mb-3">
+                            <i class="fas fa-map-marker-alt text-blue-600 dark:text-yellow-400 mr-2"></i>
+                            Fortuna Arena, Praga
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="historia" class="mb-4 bg-gray-100 dark:bg-gray-800 rounded-2xl p-12 shadow-lg">
+        <h2 class="text-4xl font-extrabold text-center mb-12 gradient-text text-black dark:text-white" data-translate="nuestra_historia">Nuestra Historia</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h3 class="text-2xl font-bold mb-6 text-gray-800 dark:text-white" data-translate="años_excelencia">125 años de excelencia</h3>
+                <p class="text-lg text-gray-700 dark:text-gray-300 mb-4 leading-relaxed" data-translate="fundado_1899">
+                    Fundado en 1899 por Joan Gamper, el FC Barcelona se ha convertido en uno de los clubes más exitosos y admirados del mundo. Con una filosofía única de juego y valores que trascienden el deporte.
+                </p>
+                <p class="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed" data-translate="leyendas_barca">
+                    Desde Johan Cruyff hasta Messi, pasando por Ronaldinho, Xavi, Iniesta y muchos más, las leyendas del Barça han marcado época en el fútbol mundial.
+                </p>
+            </div>
+            <div class="relative">
+                <img src="Imagenes/historia.jpg" alt="Historia del FC Barcelona" class="rounded-xl shadow-2xl object-cover w-full h-72">
+                <div class="absolute bottom-4 left-4 bg-white dark:bg-gray-900 px-4 py-2 rounded-lg shadow-md">
+                    <h4 class="text-3xl font-bold text-blue-700 dark:text-yellow-400">1899</h4>
+                    <p class="text-gray-600 dark:text-gray-300" data-translate="año_fundacion">Año de fundación</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="estadio" class="py-20 bg-gray-100 dark:bg-gray-800 rounded-2xl">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-extrabold text-center mb-12 gradient-text text-black dark:text-white" data-translate="nuestro_estadio">Nuestro Estadio</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-4xl font-extrabold mb-6 text-gray-800 dark:text-white" data-translate="camp_nou">Camp Nou</h3>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-4 leading-relaxed" data-translate="desc_campnou_1">
+                        El Camp Nou es más que un estadio, es el hogar de millones de culés alrededor del mundo. Con capacidad para más de 99,000 espectadores, es uno de los estadios más emblemáticos del fútbol mundial.
+                    </p>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-6 leading-relaxed" data-translate="desc_campnou_2">
+                        Inaugurado en 1957, ha sido testigo de innumerables momentos históricos y continúa siendo la fortaleza del FC Barcelona.
+                    </p>
+                </div>
+                <div>
+                    <img src="Imagenes/camp.jpg" alt="Camp Nou" class="rounded-xl shadow-2xl w-full h-80 object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="mb-4 my-24 text-center">
+        <h2 class="text-4xl font-extrabold mb-10 gradient-text text-black dark:text-white" data-translate="contacto_titulo">Contacto</h2>
+        <div class="bg-gradient-to-r from-blue-100 to-red-100 dark:from-blue-900 dark:to-red-900 rounded-2xl p-10 max-w-2xl mx-auto shadow-lg">
+            <p class="text-lg mb-8 text-gray-800 dark:text-gray-200" data-translate="contacto_desc">¿Tienes alguna pregunta? ¡Contáctanos!</p>
+            <div class="space-y-6">
+                <div class="flex items-center justify-center space-x-4">
+                    <i class="fas fa-envelope text-2xl text-blue-700 dark:text-yellow-400" aria-hidden="true"></i>
+                    <span class="text-lg text-black dark:text-white" data-translate="email_contacto">info@fcbarcelona.com</span>
+                </div>
+                <div class="flex items-center justify-center space-x-4">
+                    <i class="fas fa-phone text-2xl text-blue-700 dark:text-yellow-400" aria-hidden="true"></i>
+                    <span class="text-lg text-black dark:text-white" data-translate="telefono_contacto">+34 902 1899 00</span>
+                </div>
+                <div class="flex items-center justify-center space-x-4">
+                    <i class="fas fa-map-marker-alt text-2xl text-blue-700 dark:text-yellow-400" aria-hidden="true"></i>
+                    <span class="text-lg text-black dark:text-white" data-translate="direccion_contacto">C/ Aristides Maillol, 12, 08028</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+    <footer class="gradient-barca text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-xl font-bold mb-4">FC Barcelona</h4>
+                    <p class="text-gray-200">Més que un club desde 1899</p>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="https://www.facebook.com/fcbarcelona" target="_blank" class="hover:text-yellow-300 transition" aria-label="Síguenos en Facebook">
+                            <i class="fab fa-facebook text-2xl" aria-hidden="true"></i>
+                            <span class="sr-only">Facebook</span>
+                        </a>
+                        <a href="https://twitter.com/FCBarcelona" target="_blank" class="hover:text-yellow-300 transition" aria-label="Síguenos en Twitter">
+                            <i class="fab fa-twitter text-2xl" aria-hidden="true"></i>
+                            <span class="sr-only">Twitter</span>
+                        </a>
+                        <a href="https://www.instagram.com/fcbarcelona" target="_blank" class="hover:text-yellow-300 transition" aria-label="Síguenos en Instagram">
+                            <i class="fab fa-instagram text-2xl" aria-hidden="true"></i>
+                            <span class="sr-only">Instagram</span>
+                        </a>
+                        <a href="https://www.youtube.com/fcbarcelona" target="_blank" class="hover:text-yellow-300 transition" aria-label="Síguenos en YouTube">
+                            <i class="fab fa-youtube text-2xl" aria-hidden="true"></i>
+                            <span class="sr-only">YouTube</span>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4" data-translate="enlaces_rapidos">Enlaces Rápidos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#partidos" class="hover:text-yellow-300 transition" data-translate="partidos">Partidos</a></li>
+                        <li><a href="#historia" class="hover:text-yellow-300 transition" data-translate="historia">Historia</a></li>
+                        <li><a href="#estadio" class="hover:text-yellow-300 transition" data-translate="estadio">Estadio</a></li>
+                        <li><a href="#contacto" class="hover:text-yellow-300 transition" data-translate="contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4" data-translate="servicios">Servicios</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#partidos" class="hover:text-yellow-300 transition" data-translate="proximosPartidos">Próximos Partidos</a></li>
+                        <li><a href="#historia" class="hover:text-yellow-300 transition" data-translate="nuestra_historia">Nuestra Historia</a></li>
+                        <li><a href="#estadio" class="hover:text-yellow-300 transition" data-translate="tour_campnou">Tour Camp Nou</a></li>
+                        <li><a href="formulario.html" class="hover:text-yellow-300 transition" data-translate="afiliate_ahora">Afiliáte Ahora</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4" data-translate="contacto">Contacto</h4>
+                    <ul class="space-y-2 text-gray-200">
+                        <li><i class="fas fa-map-marker-alt mr-2" aria-hidden="true"></i><span data-translate="direccion_contacto">C. d'Aristides Maillol, 12</span></li>
+                        <li><i class="fas fa-phone mr-2" aria-hidden="true"></i><span data-translate="telefono_contacto">+34 902 189 900</span></li>
+                        <li><i class="fas fa-envelope mr-2" aria-hidden="true"></i><span data-translate="email_contacto">info@fcbarcelona.com</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-blue-400 mt-8 pt-8 text-center text-gray-200">
+                <p>&copy; 2025 FC Barcelona. <span data-translate="derechos_reservados">Todos los derechos reservados.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/51962713620" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:bg-green-600 transition transform hover:scale-110 z-50" aria-label="Contáctanos por WhatsApp">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <script src="traduciones.js"></script>
+    <script src="calendario.js"></script>
+    <script src="scripts.js"></script>
+</body>
+</html>
